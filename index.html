@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineLog — Evidence 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0d0f14; --surface: #161921; --surface2: #1e2230;
+  --border: rgba(255,255,255,0.07); --accent: #00c476; --accent2: #e8b44a;
+  --text: #f0ede8; --muted: #8a8fa8;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(13,15,20,0.92); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5vw; display: flex; align-items: center; height: 52px; gap: 2rem;
+}
+.nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--text); letter-spacing: 0.04em; }
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; list-style: none; margin-left: auto; }
+.nav-links a { display: block; padding: 0 1rem; font-size: 0.82rem; color: var(--muted); text-decoration: none; letter-spacing: 0.03em; line-height: 52px; transition: color 0.15s; }
+.nav-links a:hover { color: var(--text); }
+
+.hero {
+  position: relative; min-height: 90vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 5vw 5rem; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 65% 25%, rgba(0,196,118,0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 70% at 5% 85%, rgba(232,180,74,0.06) 0%, transparent 60%),
+    linear-gradient(180deg, #090b0f 0%, #0d0f14 100%);
+  z-index: 0;
+}
+.film-strip { position: absolute; top: 0; right: 0; width: 380px; height: 100%; display: flex; gap: 6px; opacity: 0.12; z-index: 0; pointer-events: none; }
+.film-col { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.film-col:nth-child(2) { margin-top: 50px; }
+.film-col:nth-child(3) { margin-top: 110px; }
+.film-cell { height: 130px; border-radius: 4px; background: linear-gradient(135deg, #2a2e3d, #191c27); border: 1px solid rgba(255,255,255,0.05); }
+.hero-eyebrow {
+  position: relative; z-index: 1;
+  font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before { content: ''; display: inline-block; width: 28px; height: 1px; background: var(--accent); }
+h1.logo {
+  position: relative; z-index: 1;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5.5rem, 15vw, 12rem);
+  line-height: 0.86; color: var(--text); margin-bottom: 1.5rem;
+}
+h1.logo span { color: var(--accent); }
+.hero-tagline {
+  position: relative; z-index: 1;
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: clamp(1rem, 2.2vw, 1.35rem); color: var(--muted);
+  max-width: 420px; line-height: 1.6; margin-bottom: 2.8rem;
+}
+.hero-cta { position: relative; z-index: 1; display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.65rem 1.5rem; border-radius: 3px; font-size: 0.83rem; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; transition: all 0.18s; cursor: pointer; border: none; font-family: inherit; }
+.btn-primary { background: var(--accent); color: #03180d; }
+.btn-primary:hover { background: #00de86; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: rgba(255,255,255,0.28); }
+.scroll-hint { position: absolute; bottom: 2rem; right: 5vw; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+.scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, transparent, var(--muted)); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+
+section { padding: 6rem 5vw; }
+.divider { width: 100%; height: 1px; background: var(--border); }
+.section-label { font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+h2.section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; color: var(--text); margin-bottom: 0.5rem; }
+
+.about-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 5rem; margin-top: 3.5rem; align-items: start; }
+.about-body p { font-size: 0.97rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.1rem; }
+.about-body p strong { color: var(--text); font-weight: 500; }
+.about-meta { display: flex; flex-direction: column; gap: 1rem; }
+.meta-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.1rem 1.4rem; }
+.meta-label { font-size: 9.5px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.45rem; }
+.meta-value { font-size: 0.9rem; color: var(--text); line-height: 1.65; }
+.meta-value.green { color: var(--accent); font-weight: 500; }
+
+#features { background: var(--surface); }
+.features-intro p { font-size: 0.97rem; color: var(--muted); line-height: 1.8; margin-top: 1rem; max-width: 520px; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; margin-top: 3.5rem; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.feature-cell { background: var(--surface2); padding: 1.8rem; transition: background 0.2s; }
+.feature-cell:hover { background: #232740; }
+.feature-icon { width: 38px; height: 38px; border-radius: 7px; background: rgba(0,196,118,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1rem; }
+.feature-name { font-size: 0.92rem; font-weight: 500; color: var(--text); margin-bottom: 0.4rem; }
+.feature-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.75; }
+
+.stack-intro p { font-size: 0.97rem; color: var(--muted); line-height: 1.8; margin-top: 1rem; max-width: 520px; }
+.stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 1rem; margin-top: 3rem; }
+.stack-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.3rem 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; transition: border-color 0.2s; }
+.stack-item:hover { border-color: rgba(255,255,255,0.22); }
+.stack-badge { display: inline-block; font-size: 9.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; background: rgba(232,180,74,0.13); color: var(--accent2); width: fit-content; margin-bottom: 0.2rem; }
+.stack-name { font-size: 0.96rem; font-weight: 500; color: var(--text); }
+.stack-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+#demo { background: var(--surface); }
+.demo-intro p { font-size: 0.97rem; color: var(--muted); line-height: 1.8; margin-top: 1rem; max-width: 520px; }
+.mockup-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+.mockup-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.mockup-header { background: var(--surface2); padding: 0.7rem 1rem; display: flex; align-items: center; gap: 5px; border-bottom: 1px solid var(--border); }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-r { background: #e85d5d; } .dot-y { background: var(--accent2); } .dot-g { background: var(--accent); }
+.mockup-url { font-size: 10.5px; color: var(--muted); margin-left: 8px; font-family: monospace; }
+.mockup-body { padding: 1.1rem; min-height: 175px; display: flex; flex-direction: column; gap: 0.75rem; }
+.mock-bar { height: 9px; border-radius: 3px; background: var(--surface2); }
+.poster-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 0.3rem; }
+.mock-poster { aspect-ratio: 2/3; border-radius: 3px; background: var(--surface2); }
+.mock-poster:nth-child(even) { background: #1f2235; }
+.mock-poster.hi { background: rgba(0,196,118,0.18); }
+.mockup-label { padding: 0.7rem 1rem; font-size: 0.76rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+.team-solo { display: flex; align-items: center; gap: 2.5rem; margin-top: 3.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 2rem 2.5rem; max-width: 480px; }
+.team-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--surface2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.04em; color: var(--accent); border: 2px solid rgba(0,196,118,0.35); }
+.team-name { font-size: 1.1rem; font-weight: 500; color: var(--text); margin-bottom: 0.3rem; }
+.team-role { font-size: 0.83rem; color: var(--muted); margin-bottom: 0.65rem; }
+.team-badge { display: inline-block; font-size: 9.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; background: rgba(0,196,118,0.13); color: var(--accent); }
+
+footer { background: var(--surface); border-top: 1px solid var(--border); padding: 2.5rem 5vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--text); }
+.footer-logo span { color: var(--accent); }
+.footer-text { font-size: 0.8rem; color: var(--muted); }
+
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .mockup-row { grid-template-columns: 1fr; }
+  .film-strip { display: none; }
+  .team-solo { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Cine<span>Log</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="film-strip" aria-hidden="true">
+    <div class="film-col">
+      <div class="film-cell"></div><div class="film-cell"></div><div class="film-cell"></div>
+      <div class="film-cell"></div><div class="film-cell"></div><div class="film-cell"></div>
+    </div>
+    <div class="film-col">
+      <div class="film-cell"></div><div class="film-cell"></div><div class="film-cell"></div>
+      <div class="film-cell"></div><div class="film-cell"></div><div class="film-cell"></div>
+    </div>
+    <div class="film-col">
+      <div class="film-cell"></div><div class="film-cell"></div><div class="film-cell"></div>
+      <div class="film-cell"></div><div class="film-cell"></div><div class="film-cell"></div>
+    </div>
+  </div>
+  <p class="hero-eyebrow">Evidence 3 — Web Development</p>
+  <h1 class="logo">Cine<span>Log</span></h1>
+  <p class="hero-tagline">Track every film you've watched. Rate it, review it, remember it.</p>
+  <div class="hero-cta">
+    <a href="#about" class="btn btn-primary">Explore Project</a>
+    <a href="#team" class="btn btn-ghost">About the Author</a>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="about">
+  <p class="section-label">Project Overview</p>
+  <h2 class="section-title">What is CineLog?</h2>
+  <div class="about-grid">
+    <div class="about-body">
+      <p><strong>CineLog</strong> is a web application inspired by Letterboxd that lets movie lovers track, rate, and review every film they watch. The platform provides a clean, cinematic interface where users can build a personal film diary and discover new movies.</p>
+      <p>Users can search for any film, add it to their watched list, leave a star rating, and write a short review. The homepage displays a feed of recent activity and trending films, while the profile page showcases the full diary and personal statistics.</p>
+      <p>The project focuses on <strong>minimal, dark-mode aesthetics</strong> that put the film artwork front and center — letting posters breathe against a near-black background, just like a cinema screen.</p>
+    </div>
+    <div class="about-meta">
+      <div class="meta-card">
+        <p class="meta-label">Project Name</p>
+        <p class="meta-value">CineLog — Film Diary</p>
+      </div>
+      <div class="meta-card">
+        <p class="meta-label">Course / Evidence</p>
+        <p class="meta-value">Evidence 3 — Web Development</p>
+      </div>
+      <div class="meta-card">
+        <p class="meta-label">Type</p>
+        <p class="meta-value">Single-page responsive web application</p>
+      </div>
+      <div class="meta-card">
+        <p class="meta-label">Status</p>
+        <p class="meta-value green">✦ Completed</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="features">
+  <div class="features-intro">
+    <p class="section-label">Core Features</p>
+    <h2 class="section-title">What it does</h2>
+    <p>CineLog covers the full cycle of a film lover's experience — from discovery to diary entry.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-cell">
+      <div class="feature-icon">🎬</div>
+      <p class="feature-name">Film Search</p>
+      <p class="feature-desc">Search any movie by title using the TMDB API and instantly see its poster, year, and synopsis.</p>
+    </div>
+    <div class="feature-cell">
+      <div class="feature-icon">⭐</div>
+      <p class="feature-name">Star Ratings</p>
+      <p class="feature-desc">Rate films on a 0–5 star scale with half-star precision, just like Letterboxd.</p>
+    </div>
+    <div class="feature-cell">
+      <div class="feature-icon">📓</div>
+      <p class="feature-name">Personal Diary</p>
+      <p class="feature-desc">Every logged film is saved to a chronological diary on your profile page.</p>
+    </div>
+    <div class="feature-cell">
+      <div class="feature-icon">✍️</div>
+      <p class="feature-name">Reviews</p>
+      <p class="feature-desc">Write a short review for each film, displayed on the film's detail page.</p>
+    </div>
+    <div class="feature-cell">
+      <div class="feature-icon">📊</div>
+      <p class="feature-name">Stats</p>
+      <p class="feature-desc">See how many films you've watched, your average rating, and most-watched genres.</p>
+    </div>
+    <div class="feature-cell">
+      <div class="feature-icon">🌙</div>
+      <p class="feature-name">Dark Mode</p>
+      <p class="feature-desc">Fully cinematic dark interface designed to make movie posters pop on every screen.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="stack">
+  <div class="stack-intro">
+    <p class="section-label">Technology</p>
+    <h2 class="section-title">Built with</h2>
+    <p>CineLog was built using modern web technologies, keeping dependencies minimal and the architecture straightforward.</p>
+  </div>
+  <div class="stack-grid">
+    <div class="stack-item">
+      <span class="stack-badge">Frontend</span>
+      <p class="stack-name">HTML5</p>
+      <p class="stack-desc">Semantic markup, accessibility-first structure.</p>
+    </div>
+    <div class="stack-item">
+      <span class="stack-badge">Styling</span>
+      <p class="stack-name">CSS3</p>
+      <p class="stack-desc">Custom variables, grid, flexbox, animations.</p>
+    </div>
+    <div class="stack-item">
+      <span class="stack-badge">Logic</span>
+      <p class="stack-name">JavaScript</p>
+      <p class="stack-desc">Vanilla JS — no frameworks, no dependencies.</p>
+    </div>
+    <div class="stack-item">
+      <span class="stack-badge">API</span>
+      <p class="stack-name">TMDB API</p>
+      <p class="stack-desc">Film data, posters, and metadata.</p>
+    </div>
+    <div class="stack-item">
+      <span class="stack-badge">Storage</span>
+      <p class="stack-name">LocalStorage</p>
+      <p class="stack-desc">Diary and ratings saved in the browser.</p>
+    </div>
+    <div class="stack-item">
+      <span class="stack-badge">Hosting</span>
+      <p class="stack-name">GitHub Pages</p>
+      <p class="stack-desc">Free static hosting with a public URL.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="demo">
+  <div class="demo-intro">
+    <p class="section-label">Interface</p>
+    <h2 class="section-title">App screens</h2>
+    <p>Three main views make up the application: the home feed, the film detail page, and the personal profile.</p>
+  </div>
+  <div class="mockup-row">
+    <div class="mockup-card">
+      <div class="mockup-header">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <span class="mockup-url">cinelog.app/</span>
+      </div>
+      <div class="mockup-body">
+        <div class="mock-bar" style="width:28%; background: rgba(0,196,118,0.22);"></div>
+        <div class="mock-bar" style="width:85%;"></div>
+        <div class="mock-bar" style="width:45%;"></div>
+        <div class="poster-grid">
+          <div class="mock-poster hi"></div><div class="mock-poster"></div>
+          <div class="mock-poster"></div><div class="mock-poster"></div>
+          <div class="mock-poster"></div><div class="mock-poster hi"></div>
+          <div class="mock-poster"></div><div class="mock-poster"></div>
+        </div>
+      </div>
+      <div class="mockup-label">Home — film feed</div>
+    </div>
+    <div class="mockup-card">
+      <div class="mockup-header">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <span class="mockup-url">cinelog.app/film/123</span>
+      </div>
+      <div class="mockup-body">
+        <div style="display:grid; grid-template-columns: 70px 1fr; gap: 0.8rem; align-items: start;">
+          <div style="background: rgba(0,196,118,0.18); aspect-ratio: 2/3; border-radius: 4px;"></div>
+          <div style="display: flex; flex-direction: column; gap: 7px; padding-top: 4px;">
+            <div class="mock-bar" style="width:75%;"></div>
+            <div class="mock-bar" style="width:40%;"></div>
+            <div class="mock-bar" style="width:25%; background:rgba(0,196,118,0.22);"></div>
+            <div class="mock-bar" style="width:90%;"></div>
+            <div class="mock-bar" style="width:60%;"></div>
+          </div>
+        </div>
+        <div class="mock-bar" style="width:100%; margin-top: 0.3rem;"></div>
+        <div class="mock-bar" style="width:70%;"></div>
+      </div>
+      <div class="mockup-label">Film detail + rating</div>
+    </div>
+    <div class="mockup-card">
+      <div class="mockup-header">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <span class="mockup-url">cinelog.app/profile</span>
+      </div>
+      <div class="mockup-body">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+          <div style="width: 34px; height: 34px; border-radius: 50%; background: rgba(0,196,118,0.25); flex-shrink:0;"></div>
+          <div style="display: flex; flex-direction: column; gap: 5px; flex:1;">
+            <div class="mock-bar" style="width:65%;"></div>
+            <div class="mock-bar" style="width:35%;"></div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-bottom: 6px;">
+          <div style="background: var(--surface2); height: 36px; border-radius: 4px;"></div>
+          <div style="background: var(--surface2); height: 36px; border-radius: 4px;"></div>
+          <div style="background: rgba(0,196,118,0.13); height: 36px; border-radius: 4px;"></div>
+        </div>
+        <div class="poster-grid">
+          <div class="mock-poster"></div><div class="mock-poster hi"></div>
+          <div class="mock-poster"></div><div class="mock-poster"></div>
+        </div>
+      </div>
+      <div class="mockup-label">Profile — diary</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="team">
+  <p class="section-label">Author</p>
+  <h2 class="section-title">Made by</h2>
+  <div class="team-solo">
+    <div class="team-avatar">FD</div>
+    <div>
+      <p class="team-name">Fernanda Dorantes Díaz</p>
+      <p class="team-role">Developer &amp; Designer — Evidence 3</p>
+      <span class="team-badge">Solo project</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <div class="footer-logo">Cine<span>Log</span></div>
+  <p class="footer-text">Evidence 3 &nbsp;·&nbsp; Fernanda Dorantes Díaz &nbsp;·&nbsp; Web Development</p>
+</footer>
+
+</body>
+</html>
